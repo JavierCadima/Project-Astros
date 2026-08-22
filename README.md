@@ -1,3 +1,19 @@
+<p align="center">
+  <img src="banner.png" alt="Projeto Astros Banner" width="100%">
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Lua-5.4.2-blue.svg" alt="Lua Version">
+  <img src="https://img.shields.io/badge/Status-In%20Development-orange.svg" alt="Status">
+</p>
+
+<p align="center">
+  <a href="#portugues">Português</a> •
+  <a href="#english">English</a> •
+  <a href="#espanol">Español</a>
+</p>
+
+---
 # Projeto Astros maded by Javier Cadima
 
 [Portugues](#portugues) | [English](#english) | [Espanol](#espanol)
