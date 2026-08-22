@@ -1,5 +1,4 @@
-```markdown
-# Projeto Astros
+# Projeto Astros maded by Javier Cadima
 
 [Portugues](#portugues) | [English](#english) | [Espanol](#espanol)
 
