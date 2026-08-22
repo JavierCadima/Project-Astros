@@ -1,5 +1,4 @@
-# Project Astros
-# Projeto Astros 🚀
+# Projeto Astros 
 
 > **Aviso:** Mantenha os arquivos do projeto dentro da pasta `astros/` no seu diretório para que os `require` funcionem corretamente.
 
@@ -11,7 +10,7 @@ Observações: biblioteca criada no Lua 5.4.2 (Copyright (C) 1994-2020 Lua.org, 
 
 ---
 
-## 📦 Estrutura do Projeto
+## Estrutura do Projeto
 
 ```text
 astros/
