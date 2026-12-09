@@ -146,6 +146,21 @@ print("Derivada:", df) -- Exibe: ((3 * (x ^ 2)) + 2)
 
 ```
 
+* Astros.sp.integrate(expr, var[, inferior, superior]): Calcula primitivas simbolicas de polinomios e, quando os dois limites numericos sao informados, calcula a integral definida.
+
+```lua
+local primitiva = Astros.sp.integrate(expr, "x")
+local area = Astros.sp.integrate(Astros.sp.sympify("x^2"), "x", 0, 3)
+
+```
+
+* Astros.sp.limit(expr, var, ponto[, direcao]): Estima o limite numericamente por substituicao ou por aproximacao lateral. A direcao pode ser `"both"` (padrao), `"left"` ou `"right"`.
+
+```lua
+local valor = Astros.sp.limit(Astros.sp.sympify("(x^2 - 1) / (x - 1)"), "x", 1)
+
+```
+
 * Astros.sp.subs(expr, env): Substitui as variaveis simbolicas por valores numericos e calcula o resultado final.
 
 ```lua
@@ -284,6 +299,9 @@ print("Derivative:", df) -- Output: ((3 * (x ^ 2)) + 2)
 
 ```
 
+* Astros.sp.integrate(expr, var[, lower, upper]): Computes symbolic polynomial antiderivatives, or a definite integral when both numeric bounds are given.
+* Astros.sp.limit(expr, var, point[, direction]): Estimates a limit by substitution or numerical one-sided approximation. Direction can be `"both"` (default), `"left"`, or `"right"`.
+
 * Astros.sp.subs(expr, env): Substitutes symbolic variables with numerical values and evaluates the result.
 
 ```lua
@@ -421,6 +439,9 @@ local df = Astros.sp.diff(expr, "x")
 print("Derivada:", df) -- Salida: ((3 * (x ^ 2)) + 2)
 
 ```
+
+* Astros.sp.integrate(expr, var[, inferior, superior]): Calcula primitivas simbolicas de polinomios o una integral definida cuando se indican ambos limites numericos.
+* Astros.sp.limit(expr, var, punto[, direccion]): Estima el limite por sustitucion o aproximacion numerica lateral. La direccion puede ser `"both"` (predeterminada), `"left"` o `"right"`.
 
 * Astros.sp.subs(expr, env): Sustituye las variables simbolicas por valores numericos y calcula el resultado.
 

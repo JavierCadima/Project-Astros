@@ -149,5 +149,26 @@ test("sp.diff differentiates supported operators", function()
     expect_error(function() Astros.sp.diff(Astros.sp.sympify("x^y"), x) end, "diff should reject variable exponents")
 end)
 
+test("sp.integrate computes primitives and definite integrals", function()
+    local expression = Astros.sp.sympify("x^2 + 2*x + 1")
+    local primitive = Astros.sp.integrate(expression, "x")
+    close(Astros.sp.subs(primitive, {x = 2}), 26 / 3, "primitive evaluation")
+    close(Astros.sp.integrate(Astros.sp.sympify("x^2"), "x", 0, 3), 9, "definite integral")
+    close(Astros.sp.integrate(Astros.sp.sympify("3*x"), "x", 1, 2), 4.5, "constant multiple")
+    expect_error(function() Astros.sp.integrate(Astros.sp.sympify("x^-1"), "x") end, "integrate should reject unsupported logarithmic primitive")
+end)
+
+test("sp.limit evaluates direct and one-sided limits", function()
+    local x_squared = Astros.sp.sympify("x^2")
+    equal(Astros.sp.limit(x_squared, "x", 3), 9, "direct substitution")
+
+    local removable = Astros.sp.sympify("(x^2 - 1) / (x - 1)")
+    close(Astros.sp.limit(removable, "x", 1), 2, "bilateral removable discontinuity")
+    close(Astros.sp.limit(removable, "x", 1, "left"), 2, "left-hand limit")
+    close(Astros.sp.limit(removable, "x", 1, "right"), 2, "right-hand limit")
+    expect_error(function() Astros.sp.limit(Astros.sp.sympify("1 / x"), "x", 0) end, "limit should reject a divergent bilateral limit")
+    expect_error(function() Astros.sp.limit(x_squared, "x", 0, "above") end, "limit should reject invalid directions")
+end)
+
 print(string.format("\n%d tests passed, %d failed", passed, failed))
 if failed > 0 then os.exit(1) end

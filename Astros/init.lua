@@ -16,9 +16,11 @@ MathEngine.sp = {
     Number   = require("Astros.sp.number"),
     simplify = require("Astros.sp.simplify"),
     diff     = require("Astros.sp.diff"),
-    subs     = require("Astros.sp.subs"),
-    sympify  = require("Astros.sp.sympify"),
-    parse    = require("Astros.sp.sympify")
+    integrate = require("Astros.sp.integrate"),
+    limit     = require("Astros.sp.limit"),
+    subs      = require("Astros.sp.subs"),
+    sympify   = require("Astros.sp.sympify"),
+    parse     = require("Astros.sp.sympify")
 }
 
 return MathEngine
